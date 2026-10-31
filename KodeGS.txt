@@ -1,0 +1,110 @@
+const FOLDER_IDS = {
+  foto1: "1yK6UWaf87FsL7aloaZNwGI7EwcJNdqn1",
+  foto2: "1ZdChFu_3XUd3dvWP2cR2m_3LdWbyFrXf",
+  foto3: "1AsOP1t-1TFywZaGlgWhAQX9x3UzIhyfT",
+  foto4: "1fENNq3xwV4s0RvejoohRNXsL1E0PuyVt"
+};
+const FOLDER_DOKUMEN = "1qvQMGYeOgLZbtpr6Eau4frk_NrJdTp9j";
+function doGet() {
+  return HtmlService
+    .createTemplateFromFile('Index')
+    .evaluate()
+    .setTitle('Jurnal Kerja Harian')
+    .setXFrameOptionsMode(HtmlService.XFrameOptionsMode.ALLOWALL)
+    .addMetaTag('viewport', 'width=device-width, initial-scale=1');
+}
+
+function prosesForm(formData, filesData) {
+  try {
+    const ss = SpreadsheetApp.getActiveSpreadsheet();
+    const sheet = ss.getSheetByName('Sheet1') || ss.getSheets()[0];
+
+    const now = new Date();
+    const timestamp = now;
+    const fileDate = Utilities.formatDate(
+      now,
+      Session.getScriptTimeZone(),
+      "yyyyMMdd-HHmm"
+    );
+
+    // ================= FOTO =================
+    const fotoLinks = {};
+    const fotoFields = ['foto1', 'foto2', 'foto3', 'foto4'];
+
+    fotoFields.forEach((key, index) => {
+      const fileData = filesData[`file${index + 1}`];
+
+      if (fileData && fileData.data && fileData.mimeType) {
+        const folder = DriveApp.getFolderById(FOLDER_IDS[key]);
+        const filename = `${fileDate}_${key}.jpg`;
+
+        const blob = Utilities.newBlob(
+          Utilities.base64Decode(fileData.data),
+          fileData.mimeType,
+          filename
+        );
+
+        const file = folder.createFile(blob);
+        file.setSharing(
+          DriveApp.Access.ANYONE_WITH_LINK,
+          DriveApp.Permission.VIEW
+        );
+
+        fotoLinks[key] = file.getUrl();
+      } else {
+        fotoLinks[key] = '–';
+      }
+    });
+
+    // ================= DOKUMEN =================
+    let dokumenLink = '–';
+
+    if (filesData.dokumen) {
+      const fileData = filesData.dokumen;
+      const folder = DriveApp.getFolderById(FOLDER_DOKUMEN);
+
+      const blob = Utilities.newBlob(
+        Utilities.base64Decode(fileData.data),
+        fileData.mimeType,
+        fileData.filename // ← pakai nama asli file
+      );
+
+      const file = folder.createFile(blob);
+      file.setSharing(
+        DriveApp.Access.ANYONE_WITH_LINK,
+        DriveApp.Permission.VIEW
+      );
+
+      dokumenLink = file.getUrl();
+    }
+
+    // ================= SIMPAN KE SHEET =================
+    const row = [
+      timestamp,
+      formData.jenis_pekerjaan || '',
+      formData.deskripsi || '',
+      formData.waktu_mulai || '',
+      formData.waktu_selesai || '',
+      fotoLinks.foto1,
+      fotoLinks.foto2,
+      fotoLinks.foto3,
+      fotoLinks.foto4,
+      dokumenLink // ← TAMBAHAN KOLOM
+    ];
+
+    sheet.appendRow(row);
+
+    return {
+      success: true,
+      message: 'Jurnal berhasil disimpan ✓'
+    };
+
+  } catch (err) {
+    Logger.log('ERROR: ' + err.message + '\nStack: ' + err.stack);
+
+    return {
+      success: false,
+      message: 'Gagal: ' + err.message
+    };
+  }
+}
