@@ -1,387 +1,486 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="id" class="scroll-smooth">
-<head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="theme-color" content="#1e3a8a">
-  <meta property="og:title" content="Roni Kristiawan">
-  <meta property="og:description" content="Portal Digital Resmi – ASN, Jurnal, SKP, dan lainnya.">
-  <meta property="og:image" content="https://ronikristiawan.netlify.app/assets/thumb.png">
-  <meta property="og:url" content="https://ronikristiawan.netlify.app">
-  <meta property="og:type" content="website">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#1e3a8a" />
+    <meta property="og:title" content="Roni Kristiawan" />
+    <meta
+      property="og:description"
+      content="Portal Digital Resmi – ASN, Jurnal, SKP, dan lainnya."
+    />
+    <meta
+      property="og:image"
+      content="https://ronikristiawan.netlify.app/assets/thumb.png"
+    />
+    <meta property="og:url" content="https://ronikristiawan.netlify.app" />
+    <meta property="og:type" content="website" />
 
-  <!-- Favicons -->
-  <link href="assets/img/favicon.png" rel="icon">
-  <link href="assets/img/apple-touch-icon.png" rel="apple-touch-icon">
-  <title>Roni Kristiawan | Kemensos</title>
+    <!-- Favicons -->
+    <link href="assets/img/favicon.png" rel="icon" />
+    <link href="assets/img/apple-touch-icon.png" rel="apple-touch-icon" />
+    <title>Roni Kristiawan | Kemensos</title>
 
-  <!-- Google Fonts: Poppins -->
-  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <!-- Google Fonts: Poppins -->
+    <link
+      href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
 
-  <!-- Tailwind CDN -->
-  <script src="https://cdn.tailwindcss.com"></script>
-  
-  <!-- Font Awesome -->
-  <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" rel="stylesheet">
+    <!-- Tailwind CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
 
-  <script>
-    tailwind.config = {
-      theme: {
-        extend: {
-          fontFamily: { 
-            sans: ['Poppins', 'sans-serif'] 
+    <!-- Font Awesome -->
+    <link
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"
+      rel="stylesheet"
+    />
+
+    <script>
+      tailwind.config = {
+        theme: {
+          extend: {
+            fontFamily: {
+              sans: ["Poppins", "sans-serif"],
+            },
+            colors: {
+              primary: "#3b82f6",
+              accent: "#1e3a8a",
+              dark: "#0f172a",
+              light: "#f8fafc",
+            },
           },
-          colors: {
-            primary: '#3b82f6',
-            accent: '#1e3a8a',
-            dark: '#0f172a',
-            light: '#f8fafc',
-          },
+        },
+      };
+    </script>
+
+    <style>
+      body {
+        background: #f8fafc;
+        color: #1e293b;
+        font-family: "Poppins", sans-serif;
+      }
+
+      /* Header dengan gradient BIRU → HITAM */
+      .header-hero {
+        background: linear-gradient(
+          135deg,
+          #1e3a8a 0%,
+          #3b82f6 50%,
+          #0f172a 100%
+        );
+        color: white;
+        padding: 3rem 1rem 4rem;
+        position: relative;
+        border-bottom-left-radius: 1.5rem;
+        border-bottom-right-radius: 1.5rem;
+        box-shadow: 0 10px 30px rgba(30, 58, 138, 0.3);
+      }
+
+      @media (max-width: 640px) {
+        .header-hero {
+          padding: 2.5rem 1rem 3.5rem;
+          border-bottom-left-radius: 1rem;
+          border-bottom-right-radius: 1rem;
         }
       }
-    }
-  </script>
 
-  <style>
-    body {
-      background: #f8fafc;
-      color: #1e293b;
-      font-family: 'Poppins', sans-serif;
-    }
-
-    /* Header dengan gradient BIRU → HITAM */
-    .header-hero {
-      background: linear-gradient(135deg, #1e3a8a 0%, #3b82f6 50%, #0f172a 100%);
-      color: white;
-      padding: 3rem 1rem 4rem;
-      position: relative;
-      border-bottom-left-radius: 1.5rem;
-      border-bottom-right-radius: 1.5rem;
-      box-shadow: 0 10px 30px rgba(30, 58, 138, 0.3);
-    }
-
-    @media (max-width: 640px) {
-      .header-hero {
-        padding: 2.5rem 1rem 3.5rem;
-        border-bottom-left-radius: 1rem;
-        border-bottom-right-radius: 1rem;
+      .header-hero::before {
+        content: "";
+        position: absolute;
+        inset: 0;
+        background: radial-gradient(
+          circle at 30% 20%,
+          rgba(255, 255, 255, 0.08) 0%,
+          transparent 70%
+        );
+        pointer-events: none;
       }
-    }
 
-    .header-hero::before {
-      content: '';
-      position: absolute;
-      inset: 0;
-      background: radial-gradient(circle at 30% 20%, rgba(255,255,255,0.08) 0%, transparent 70%);
-      pointer-events: none;
-    }
-
-    .profile-img {
-      width: 100px;
-      height: 100px;
-      object-fit: cover;
-      border-radius: 9999px;
-      border: 4px solid rgba(255,255,255,0.9);
-      box-shadow: 0 6px 20px rgba(0,0,0,0.35);
-      background: white;
-    }
-
-    @media (max-width: 640px) {
       .profile-img {
-        width: 90px;
-        height: 90px;
+        width: 100px;
+        height: 100px;
+        object-fit: cover;
+        border-radius: 9999px;
+        border: 4px solid rgba(255, 255, 255, 0.9);
+        box-shadow: 0 6px 20px rgba(0, 0, 0, 0.35);
+        background: white;
       }
-    }
 
-    .name-gradient {
-      font-size: 2.25rem;
-      font-weight: 800;
-      background: linear-gradient(90deg, #ffffff, #bfdbfe);
-      -webkit-background-clip: text;
-      -webkit-text-fill-color: transparent;
-      letter-spacing: -0.5px;
-      line-height: 1.1;
-    }
+      @media (max-width: 640px) {
+        .profile-img {
+          width: 90px;
+          height: 90px;
+        }
+      }
 
-    @media (max-width: 640px) {
       .name-gradient {
-        font-size: 1.8rem;
+        font-size: 2.25rem;
+        font-weight: 800;
+        background: linear-gradient(90deg, #ffffff, #bfdbfe);
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+        letter-spacing: -0.5px;
+        line-height: 1.1;
       }
-    }
 
-    .nip-text {
-      font-size: 1rem;
-      opacity: 0.95;
-    }
+      @media (max-width: 640px) {
+        .name-gradient {
+          font-size: 1.8rem;
+        }
+      }
 
-    @media (max-width: 640px) {
       .nip-text {
-        font-size: 0.9rem;
+        font-size: 1rem;
+        opacity: 0.95;
       }
-    }
 
-    .instansi-text {
-      font-size: 1.05rem;
-      opacity: 0.9;
-    }
+      @media (max-width: 640px) {
+        .nip-text {
+          font-size: 0.9rem;
+        }
+      }
 
-    @media (max-width: 640px) {
       .instansi-text {
-        font-size: 0.95rem;
+        font-size: 1.05rem;
+        opacity: 0.9;
       }
-    }
 
-    .chips-container {
-      display: flex;
-      justify-content: center;
-      gap: 0.5rem;
-      flex-wrap: wrap;
-      margin-top: 1.25rem;
-    }
+      @media (max-width: 640px) {
+        .instansi-text {
+          font-size: 0.95rem;
+        }
+      }
 
-    .chip {
-      padding: 0.35rem 0.9rem;
-      font-size: 0.75rem;
-      background: rgba(255,255,255,0.15);
-      backdrop-filter: blur(6px);
-      border-radius: 9999px;
-      border: 1px solid rgba(255,255,255,0.25);
-    }
+      .chips-container {
+        display: flex;
+        justify-content: center;
+        gap: 0.5rem;
+        flex-wrap: wrap;
+        margin-top: 1.25rem;
+      }
 
-    /* Card */
-    .card {
-      background: white;
-      border-radius: 1rem;
-      border: 1px solid #e2e8f0;
-      box-shadow: 0 6px 20px rgba(30, 58, 138, 0.07);
-      transition: all 0.3s ease;
-    }
+      .chip {
+        padding: 0.35rem 0.9rem;
+        font-size: 0.75rem;
+        background: rgba(255, 255, 255, 0.15);
+        backdrop-filter: blur(6px);
+        border-radius: 9999px;
+        border: 1px solid rgba(255, 255, 255, 0.25);
+      }
 
-    .card:hover {
-      transform: translateY(-6px);
-      box-shadow: 0 16px 35px rgba(30, 58, 138, 0.14);
-      border-color: #3b82f6;
-    }
+      /* Card */
+      .card {
+        background: white;
+        border-radius: 1rem;
+        border: 1px solid #e2e8f0;
+        box-shadow: 0 6px 20px rgba(30, 58, 138, 0.07);
+        transition: all 0.3s ease;
+      }
 
-    .card-content {
-      display: flex;
-      align-items: center;
-      gap: 1rem;
-      padding: 1.125rem;
-    }
+      .card:hover {
+        transform: translateY(-6px);
+        box-shadow: 0 16px 35px rgba(30, 58, 138, 0.14);
+        border-color: #3b82f6;
+      }
 
-    @media (min-width: 768px) {
       .card-content {
-        flex-direction: column;
-        text-align: center;
-        gap: 0.875rem;
-        padding: 1.5rem;
+        display: flex;
+        align-items: center;
+        gap: 1rem;
+        padding: 1.125rem;
       }
-    }
 
-    .icon-wrapper {
-      width: 50px;
-      height: 50px;
-      border-radius: 0.75rem;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      transition: transform 0.3s;
-    }
+      @media (min-width: 768px) {
+        .card-content {
+          flex-direction: column;
+          text-align: center;
+          gap: 0.875rem;
+          padding: 1.5rem;
+        }
+      }
 
-    .card:hover .icon-wrapper {
-      transform: scale(1.08);
-    }
+      .icon-wrapper {
+        width: 50px;
+        height: 50px;
+        border-radius: 0.75rem;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        transition: transform 0.3s;
+      }
 
-    .section-divider {
-      height: 1px;
-      background: linear-gradient(to right, transparent, #d1d5db 50%, transparent);
-      margin: 2rem 0;
-    }
+      .card:hover .icon-wrapper {
+        transform: scale(1.08);
+      }
 
-    .video-wrapper {
-      position: relative;
-      padding-bottom: 56.25%;
-      height: 0;
-      overflow: hidden;
-      border-radius: 1rem;
-      box-shadow: 0 10px 25px rgba(0,0,0,0.08);
-    }
+      .section-divider {
+        height: 1px;
+        background: linear-gradient(
+          to right,
+          transparent,
+          #d1d5db 50%,
+          transparent
+        );
+        margin: 2rem 0;
+      }
 
-    .video-wrapper iframe {
-      position: absolute;
-      inset: 0;
-      width: 100%;
-      height: 100%;
-    }
-  </style>
-</head>
-<body>
+      .video-wrapper {
+        position: relative;
+        padding-bottom: 56.25%;
+        height: 0;
+        overflow: hidden;
+        border-radius: 1rem;
+        box-shadow: 0 10px 25px rgba(0, 0, 0, 0.08);
+      }
 
-  <!-- Header dengan gradient BIRU → HITAM -->
-  <header class="header-hero">
-    <div class="max-w-5xl mx-auto text-center">
-      <div class="mb-5">
-        <img 
-          src="assets/profil.jpg" 
-          alt="Roni Kristiawan" 
-          class="profile-img mx-auto"
-          onerror="this.src='https://api.dicebear.com/7.x/bottts/svg?seed=Roni&backgroundColor=1e3a8a'"
+      .video-wrapper iframe {
+        position: absolute;
+        inset: 0;
+        width: 100%;
+        height: 100%;
+      }
+    </style>
+  </head>
+  <body>
+    <!-- Header dengan gradient BIRU → HITAM -->
+    <header class="header-hero">
+      <div class="max-w-5xl mx-auto text-center">
+        <div class="mb-5">
+          <img
+            src="assets/profil.jpg"
+            alt="Roni Kristiawan"
+            class="profile-img mx-auto"
+            onerror="
+              this.src =
+                'https://api.dicebear.com/7.x/bottts/svg?seed=Roni&backgroundColor=1e3a8a'
+            "
+          />
+        </div>
+
+        <h1 class="name-gradient font-extrabold">Roni Kristiawan</h1>
+
+        <p class="nip-text mt-2">NIP. 198206132025211047</p>
+
+        <p class="instansi-text mt-1">Kementerian Sosial RI • Sentra Meohai</p>
+
+        <div class="chips-container">
+          <span class="chip">ASN Digital</span>
+          <span class="chip">Jurnal Harian</span>
+          <span class="chip">Kemensos</span>
+        </div>
+      </div>
+    </header>
+
+    <!-- Konten utama -->
+    <main class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 pb-12 md:pb-16">
+      <div class="section-divider"></div>
+
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
+        <a href="https://asndigital.bkn.go.id/" target="_blank" class="card">
+          <div class="card-content">
+            <div class="icon-wrapper bg-blue-50">
+              <img
+                src="https://proav.co.id/wp-content/uploads/2024/02/Logo_BKN_Baru-x400.webp"
+                alt="ASN"
+                class="w-8 h-8 object-contain"
+              />
+            </div>
+            <div>
+              <h3 class="font-bold text-base md:text-lg text-gray-800">
+                ASN Digital
+              </h3>
+              <p class="text-xs md:text-sm text-gray-600">Portal Kepegawaian</p>
+            </div>
+          </div>
+        </a>
+
+        <a
+          href="https://script.google.com/macros/s/AKfycbzS0je8CCuQo_buLlqvxTWJySow-lda32302o16SwBgkzwN-dU2UH0LUn_ZvBdSLh_3/exec"
+          target="_blank"
+          class="card"
         >
+          <div class="card-content">
+            <div class="icon-wrapper bg-indigo-50">
+              <i class="fas fa-book text-indigo-600 text-xl"></i>
+            </div>
+            <div>
+              <h3 class="font-bold text-base md:text-lg text-gray-800">
+                My Journal
+              </h3>
+              <p class="text-xs md:text-sm text-gray-600">
+                Input Jurnal Harian
+              </p>
+            </div>
+          </div>
+        </a>
+
+        <a
+          href="https://drive.google.com/drive/folders/1uD9QedbVymIzAznFquDL9EU1sUDdl8H3?usp=sharing"
+          target="_blank"
+          class="card"
+        >
+          <div class="card-content">
+            <div class="icon-wrapper bg-blue-50">
+              <i class="fab fa-google-drive text-blue-600 text-2xl"></i>
+            </div>
+            <div>
+              <h3 class="font-bold text-base md:text-lg text-gray-800">
+                Drive SKP
+              </h3>
+              <p class="text-xs md:text-sm text-gray-600">Dokumen Kerja</p>
+            </div>
+          </div>
+        </a>
+
+        <a href="https://sikd.kemensos.go.id/" target="_blank" class="card">
+          <div class="card-content">
+            <div class="icon-wrapper bg-indigo-50">
+              <img
+                src="assets/kemensos.png"
+                alt="SIKD"
+                class="w-8 h-8 object-contain"
+              />
+            </div>
+            <div>
+              <h3 class="font-bold text-base md:text-lg text-gray-800">
+                SIKD Kemensos
+              </h3>
+              <p class="text-xs md:text-sm text-gray-600">Sistem Informasi</p>
+            </div>
+          </div>
+        </a>
+
+        <a
+          href="https://coretaxdjp.pajak.go.id/identityproviderportal/Account/Login"
+          target="_blank"
+          class="card"
+        >
+          <div class="card-content">
+            <div class="icon-wrapper bg-amber-50">
+              <img
+                src="assets/cortax.png"
+                alt="CoreTax"
+                class="w-8 h-8 object-contain"
+              />
+            </div>
+            <div>
+              <h3 class="font-bold text-base md:text-lg text-gray-800">
+                CoreTax
+              </h3>
+              <p class="text-xs md:text-sm text-gray-600">Lapor SPT</p>
+            </div>
+          </div>
+        </a>
+
+        <a
+          href="https://sikscc.kemensos.go.id/login"
+          target="_blank"
+          class="card"
+        >
+          <div class="card-content">
+            <div class="icon-wrapper bg-blue-50">
+              <img
+                src="assets/LogoCC.png"
+                alt="Zimbra"
+                class="w-8 h-8 object-contain"
+              />
+            </div>
+            <div>
+              <h3 class="font-bold text-base md:text-lg text-gray-800">
+                SIKS-CC
+              </h3>
+              <p class="text-xs md:text-sm text-gray-600">
+                Dashboard Petugas Data
+              </p>
+            </div>
+          </div>
+        </a>
+
+        <a
+          href="https://mail.kemensos.go.id/zimbra"
+          target="_blank"
+          class="card"
+        >
+          <div class="card-content">
+            <div class="icon-wrapper bg-blue-50">
+              <img
+                src="assets/zimbra.png"
+                alt="Zimbra"
+                class="w-8 h-8 object-contain"
+              />
+            </div>
+            <div>
+              <h3 class="font-bold text-base md:text-lg text-gray-800">
+                Zimbra Mail
+              </h3>
+              <p class="text-xs md:text-sm text-gray-600">Email Kemensos</p>
+            </div>
+          </div>
+        </a>
+
+        <a href="https://bsre.bssn.go.id/" target="_blank" class="card">
+          <div class="card-content">
+            <div class="icon-wrapper bg-cyan-50">
+              <img
+                src="assets/bsre.png"
+                alt="BsRE"
+                class="w-8 h-8 object-contain"
+              />
+            </div>
+            <div>
+              <h3 class="font-bold text-base md:text-lg text-gray-800">BsRE</h3>
+              <p class="text-xs md:text-sm text-gray-600">Sertifikat Digital</p>
+            </div>
+          </div>
+        </a>
+
+        <a
+          href="https://docs.google.com/spreadsheets/d/1lciRa9h63TEn72KrkiXPx1fTqJL0LejnUYW6xvdE8bU/edit?gid=0#gid=0"
+          target="_blank"
+          class="card"
+        >
+          <div class="card-content">
+            <div class="icon-wrapper bg-green-50">
+              <img
+                src="assets/sheet.png"
+                alt="SiksMK"
+                class="w-8 h-8 object-contain"
+              />
+            </div>
+            <div>
+              <h3 class="font-bold text-base md:text-lg text-gray-800">
+                SiksMK Meohai
+              </h3>
+              <p class="text-xs md:text-sm text-gray-600">Data Monitoring</p>
+            </div>
+          </div>
+        </a>
+
+        <a href="https://struk01.netlify.app/" target="_blank" class="card">
+          <div class="card-content">
+            <div class="icon-wrapper bg-indigo-50">
+              <img
+                src="assets/struk.png"
+                alt="e-Struk"
+                class="w-8 h-8 object-contain"
+              />
+            </div>
+            <div>
+              <h3 class="font-bold text-base md:text-lg text-gray-800">
+                e-Struk
+              </h3>
+              <p class="text-xs md:text-sm text-gray-600">Struk Mobil</p>
+            </div>
+          </div>
+        </a>
       </div>
 
-      <h1 class="name-gradient font-extrabold">
-        Roni Kristiawan
-      </h1>
-
-      <p class="nip-text mt-2">
-        NIP. 198206132025211047
-      </p>
-
-      <p class="instansi-text mt-1">
-        Kementerian Sosial RI • Sentra Meohai
-      </p>
-
-      <div class="chips-container">
-        <span class="chip">ASN Digital</span>
-        <span class="chip">Jurnal Harian</span>
-        <span class="chip">Kemensos</span>
-      </div>
-    </div>
-  </header>
-
-  <!-- Konten utama -->
-  <main class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 pb-12 md:pb-16">
-    <div class="section-divider"></div>
-
-    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
-      <a href="https://asndigital.bkn.go.id/" target="_blank" class="card">
-        <div class="card-content">
-          <div class="icon-wrapper bg-blue-50">
-            <img src="https://proav.co.id/wp-content/uploads/2024/02/Logo_BKN_Baru-x400.webp" alt="ASN" class="w-8 h-8 object-contain">
-          </div>
-          <div>
-            <h3 class="font-bold text-base md:text-lg text-gray-800">ASN Digital</h3>
-            <p class="text-xs md:text-sm text-gray-600">Portal Kepegawaian</p>
-          </div>
-        </div>
-      </a>
-
-      <a href="https://script.google.com/macros/s/AKfycbzS0je8CCuQo_buLlqvxTWJySow-lda32302o16SwBgkzwN-dU2UH0LUn_ZvBdSLh_3/exec" target="_blank" class="card">
-        <div class="card-content">
-          <div class="icon-wrapper bg-indigo-50">
-            <i class="fas fa-book text-indigo-600 text-xl"></i>
-          </div>
-          <div>
-            <h3 class="font-bold text-base md:text-lg text-gray-800">My Journal</h3>
-            <p class="text-xs md:text-sm text-gray-600">Input Jurnal Harian</p>
-          </div>
-        </div>
-      </a>
-
-      <a href="https://drive.google.com/drive/folders/1uD9QedbVymIzAznFquDL9EU1sUDdl8H3?usp=sharing" target="_blank" class="card">
-        <div class="card-content">
-          <div class="icon-wrapper bg-blue-50">
-            <i class="fab fa-google-drive text-blue-600 text-2xl"></i>
-          </div>
-          <div>
-            <h3 class="font-bold text-base md:text-lg text-gray-800">Drive SKP</h3>
-            <p class="text-xs md:text-sm text-gray-600">Dokumen Kerja</p>
-          </div>
-        </div>
-      </a>
-
-      <a href="https://sikd.kemensos.go.id/" target="_blank" class="card">
-        <div class="card-content">
-          <div class="icon-wrapper bg-indigo-50">
-            <img src="assets/kemensos.png" alt="SIKD" class="w-8 h-8 object-contain">
-          </div>
-          <div>
-            <h3 class="font-bold text-base md:text-lg text-gray-800">SIKD Kemensos</h3>
-            <p class="text-xs md:text-sm text-gray-600">Sistem Informasi</p>
-          </div>
-        </div>
-      </a>
-
-      <a href="https://coretaxdjp.pajak.go.id/identityproviderportal/Account/Login" target="_blank" class="card">
-        <div class="card-content">
-          <div class="icon-wrapper bg-amber-50">
-            <img src="assets/cortax.png" alt="CoreTax" class="w-8 h-8 object-contain">
-          </div>
-          <div>
-            <h3 class="font-bold text-base md:text-lg text-gray-800">CoreTax</h3>
-            <p class="text-xs md:text-sm text-gray-600">Lapor SPT</p>
-          </div>
-        </div>
-      </a>
-
-      <a href="https://sikscc.kemensos.go.id/login" target="_blank" class="card">
-        <div class="card-content">
-          <div class="icon-wrapper bg-blue-50">
-            <img src="assets/LogoCC.png" alt="Zimbra" class="w-8 h-8 object-contain">
-          </div>
-          <div>
-            <h3 class="font-bold text-base md:text-lg text-gray-800">SIKS-CC</h3>
-            <p class="text-xs md:text-sm text-gray-600">Dashboard Petugas Data</p>
-          </div>
-        </div>
-      </a>
-
-      <a href="https://mail.kemsos.go.id/zimbra" target="_blank" class="card">
-        <div class="card-content">
-          <div class="icon-wrapper bg-blue-50">
-            <img src="assets/zimbra.png" alt="Zimbra" class="w-8 h-8 object-contain">
-          </div>
-          <div>
-            <h3 class="font-bold text-base md:text-lg text-gray-800">Zimbra Mail</h3>
-            <p class="text-xs md:text-sm text-gray-600">Email Kemensos</p>
-          </div>
-        </div>
-      </a>
-
-      <a href="https://bsre.bssn.go.id/" target="_blank" class="card">
-        <div class="card-content">
-          <div class="icon-wrapper bg-cyan-50">
-            <img src="assets/bsre.png" alt="BsRE" class="w-8 h-8 object-contain">
-          </div>
-          <div>
-            <h3 class="font-bold text-base md:text-lg text-gray-800">BsRE</h3>
-            <p class="text-xs md:text-sm text-gray-600">Sertifikat Digital</p>
-          </div>
-        </div>
-      </a>
-
-      <a href="https://docs.google.com/spreadsheets/d/1lciRa9h63TEn72KrkiXPx1fTqJL0LejnUYW6xvdE8bU/edit?gid=0#gid=0" target="_blank" class="card">
-        <div class="card-content">
-          <div class="icon-wrapper bg-green-50">
-            <img src="assets/sheet.png" alt="SiksMK" class="w-8 h-8 object-contain">
-          </div>
-          <div>
-            <h3 class="font-bold text-base md:text-lg text-gray-800">SiksMK Meohai</h3>
-            <p class="text-xs md:text-sm text-gray-600">Data Monitoring</p>
-          </div>
-        </div>
-      </a>
-
-      <a href="https://struk01.netlify.app/" target="_blank" class="card">
-        <div class="card-content">
-          <div class="icon-wrapper bg-indigo-50">
-            <img src="assets/struk.png" alt="e-Struk" class="w-8 h-8 object-contain">
-          </div>
-          <div>
-            <h3 class="font-bold text-base md:text-lg text-gray-800">e-Struk</h3>
-            <p class="text-xs md:text-sm text-gray-600">Struk Mobil</p>
-          </div>
-        </div>
-      </a>
-    </div>
-
-    <!-- Footer -->
-    <footer class="text-center py-8 md:py-10 text-gray-500 text-sm mt-8">
-      <p>© 2025 Roni Kristiawan</p>
-      <p class="mt-1">Kementerian Sosial RI • Sentra Meohai</p>
-    </footer>
-  </main>
-
-</body>
+      <!-- Footer -->
+      <footer class="text-center py-8 md:py-10 text-gray-500 text-sm mt-8">
+        <p>© 2025 Roni Kristiawan</p>
+        <p class="mt-1">Kementerian Sosial RI • Sentra Meohai</p>
+      </footer>
+    </main>
+  </body>
 </html>
